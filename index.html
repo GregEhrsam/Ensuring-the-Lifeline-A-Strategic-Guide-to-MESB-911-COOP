@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ensuring the Lifeline: A Strategic Guide to 911 COOP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flowchart-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s;
+        }
+        .flowchart-step:hover {
+            transform: translateY(-5px);
+        }
+        .flowchart-arrow {
+            font-size: 2.5rem;
+            line-height: 1;
+            color: #ca6702;
+            align-self: center;
+            margin: 1rem 0;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 1024px) {
+             .flowchart-arrow {
+                transform: rotate(0deg);
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#e9d8a6]">
+
+    <header class="bg-[#005f73] text-white p-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-2">Ensuring the Lifeline</h1>
+        <p class="text-xl md:text-2xl font-light text-[#94d2bd]">A Strategic Guide to 911 Continuity of Operations (COOP)</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="introduction" class="text-center my-12">
+            <div class="bg-white rounded-lg shadow-xl p-8 max-w-4xl mx-auto">
+                <p class="text-6xl md:text-8xl font-black text-[#ae2012] mb-4">99.999%</p>
+                <p class="text-lg md:text-xl text-[#005f73] font-semibold">This is the expected uptime for a 911 Public Safety Answering Point (PSAP). In a crisis, the first call for help cannot go to a busy signal. A robust Continuity of Operations (COOP) plan isn't just a best practice; it is a public promise to be there when seconds matter most.</p>
+            </div>
+        </section>
+
+        <section id="why-coop" class="my-12">
+             <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#005f73] mb-8">Why COOP is Non-Negotiable for 911</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-4">
+                        <span class="text-5xl">🛡️</span>
+                        <h3 class="text-2xl font-bold text-[#bb3e03] mt-4 mb-2">Preserves Community Safety</h3>
+                        <p class="text-gray-700">Ensures uninterrupted access to emergency services during any disruption, protecting citizens and first responders when they are most vulnerable.</p>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-5xl">⚙️</span>
+                        <h3 class="text-2xl font-bold text-[#bb3e03] mt-4 mb-2">Guarantees Operational Stability</h3>
+                        <p class="text-gray-700">Provides a clear, actionable framework to maintain essential functions through power outages, natural disasters, cyber-attacks, or facility failures.</p>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-5xl">🤝</span>
+                        <h3 class="text-2xl font-bold text-[#bb3e03] mt-4 mb-2">Supports Agency Personnel</h3>
+                        <p class="text-gray-700">Prioritizes staff safety and provides clear direction, reducing chaos and enabling telecommunicators to perform their critical duties effectively under stress.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="anatomy" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-[#005f73] mb-8">Anatomy of a World-Class COOP Plan</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-center text-[#005f73] mb-4">Core COOP Components by Priority</h3>
+                    <p class="text-gray-600 mb-4 text-center">A successful COOP plan is built on several key pillars. While all are important, focusing on foundational elements first ensures maximum resilience. This chart illustrates the relative priority and implementation effort typically associated with each component, based on NENA and FEMA guidelines.</p>
+                     <div class="chart-container h-96 md:h-[450px]">
+                        <canvas id="coopComponentsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                     <ul class="space-y-4 text-gray-700">
+                        <li class="p-3 bg-gray-50 rounded-md"><strong>1. Essential Functions:</strong> The absolute critical tasks (call-taking, dispatching) that must continue. This is the 'why' of the plan.</li>
+                        <li class="p-3 bg-gray-50 rounded-md"><strong>2. Alternate Facilities:</strong> A secure, pre-identified location with the necessary infrastructure to resume operations.</li>
+                        <li class="p-3 bg-gray-50 rounded-md"><strong>3. Orders of Succession:</strong> A clear chain of command to eliminate leadership ambiguity during a crisis.</li>
+                        <li class="p-3 bg-gray-50 rounded-md"><strong>4. Interoperable Communications:</strong> Redundant systems to ensure staff, responders, and other PSAPs can communicate.</li>
+                        <li class="p-3 bg-gray-50 rounded-md"><strong>5. Vital Records Management:</strong> Secure, accessible copies of essential data, from call logs to operational documents.</li>
+                        <li class="p-3 bg-gray-50 rounded-md"><strong>6. Devolution Plan:</strong> Procedures to transfer statutory authority and responsibility to another designated agency if necessary.</li>
+                         <li class="p-3 bg-gray-50 rounded-md"><strong>7. Testing, Training & Exercises (TT&E):</strong> The plan is only as good as its last test. Regular drills are mandatory to identify and fix gaps.</li>
+                        <li class="p-3 bg-gray-50 rounded-md"><strong>8. Reconstitution:</strong> The methodical process for returning to normal operations at the primary facility once it's safe.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="advantage" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-[#005f73] mb-8">The COOP Advantage: Unlocking Funding & Fostering Excellence</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-center text-[#005f73] mb-4">Tangible Benefits of a Mature COOP Program</h3>
+                     <p class="text-gray-600 mb-4 text-center">Investing in COOP yields returns far beyond compliance. It builds a more resilient, efficient, and fundable 911 ecosystem.</p>
+                    <div class="chart-container h-80">
+                         <canvas id="benefitsChart"></canvas>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-center text-[#005f73] mb-6">Prepared vs. Unprepared: A Tale of Two PSAPs</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-lg font-semibold text-[#ca6702]">Scenario: Major Fiber Cut & Power Failure</h4>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                                <h5 class="font-bold text-red-800">Agency Without COOP</h5>
+                                <ul class="list-disc list-inside text-sm text-red-700 mt-2">
+                                    <li>Delayed call rerouting</li>
+                                    <li>Conflicting staff instructions</li>
+                                    <li>Scramble to find resources</li>
+                                    <li>Increased risk to public safety</li>
+                                    <li>Negative media attention</li>
+                                </ul>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                                <h5 class="font-bold text-green-800">Agency With COOP</h5>
+                                <ul class="list-disc list-inside text-sm text-green-700 mt-2">
+                                    <li>Automatic failover protocols activate</li>
+                                    <li>Staff reports to alternate site</li>
+                                    <li>Operations resume within minutes</li>
+                                    <li>Public safety remains intact</li>
+                                    <li>Demonstrates competence</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="pt-4">
+                            <p class="text-md text-gray-800 font-semibold">A documented COOP plan is a prerequisite for many federal grants. It demonstrates fiscal responsibility and a commitment to protecting infrastructure, making your agency a more competitive applicant for DHS, DOT, and other emergency communication funding opportunities.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="roadmap" class="my-12">
+             <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#005f73] mb-4">A Strategic Roadmap for the Twin Cities</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">We propose a phased, collaborative approach to elevate COOP planning across all partner counties, ensuring a unified standard of excellence and resilience for the entire metropolitan area.</p>
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-0">
+                    <div class="flowchart-step bg-[#94d2bd] text-[#005f73]">
+                        <div>
+                            <div class="text-3xl font-extrabold mb-2">1</div>
+                            <h3 class="font-bold">Regional Assessment & Gap Analysis</h3>
+                        </div>
+                    </div>
+                    <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step bg-[#e9d8a6] text-[#ca6702]">
+                        <div>
+                            <div class="text-3xl font-extrabold mb-2">2</div>
+                            <h3 class="font-bold">Develop Standardized COOP Templates</h3>
+                        </div>
+                    </div>
+                    <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step bg-[#ee9b00] text-white">
+                        <div>
+                            <div class="text-3xl font-extrabold mb-2">3</div>
+                            <h3 class="font-bold">Host County-Level Planning Workshops</h3>
+                        </div>
+                    </div>
+                    <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step bg-[#ca6702] text-white">
+                        <div>
+                            <div class="text-3xl font-extrabold mb-2">4</div>
+                            <h3 class="font-bold">Establish a Regional TT&E Schedule</h3>
+                        </div>
+                    </div>
+                     <div class="flowchart-arrow">➔</div>
+                    <div class="flowchart-step bg-[#9b2226] text-white">
+                        <div>
+                            <div class="text-3xl font-extrabold mb-2">5</div>
+                            <h3 class="font-bold">Implement Continuous Improvement Process</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#005f73] text-white text-center p-6 mt-12">
+        <p class="font-bold">Prepared for the Minnesota Metropolitan Emergency Services Board (MESB)</p>
+        <p class="text-sm text-[#94d2bd]">Leveraging data and best practices to build a safer, more resilient 911 network.</p>
+    </footer>
+
+    <script>
+        const processLabels = (labels) => {
+            const maxLen = 16;
+            return labels.map(label => {
+                if (label.length <= maxLen) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > maxLen) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                if (currentLine) {
+                    lines.push(currentLine.trim());
+                }
+                return lines;
+            });
+        };
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const coopComponentsCtx = document.getElementById('coopComponentsChart').getContext('2d');
+        new Chart(coopComponentsCtx, {
+            type: 'bar',
+            data: {
+                labels: processLabels(['Essential Functions', 'Alternate Facilities', 'Succession Planning', 'Interoperable Comms', 'Vital Records', 'Devolution', 'TT&E', 'Reconstitution']),
+                datasets: [{
+                    label: 'Foundational Priority',
+                    data: [10, 9.5, 9, 8.5, 7, 6, 8, 5],
+                    backgroundColor: '#0a9396',
+                    borderColor: '#005f73',
+                    borderWidth: 2
+                }, {
+                    label: 'Implementation Effort',
+                    data: [8, 9, 5, 8.5, 6, 4, 7, 4],
+                    backgroundColor: '#ee9b00',
+                    borderColor: '#ca6702',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        stacked: false,
+                        beginAtZero: true,
+                        title: { display: true, text: 'Relative Scale (1-10)' }
+                    },
+                    y: {
+                        stacked: false,
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+
+        const benefitsCtx = document.getElementById('benefitsChart').getContext('2d');
+        new Chart(benefitsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Enhanced Community Safety', 'Improved Funding Eligibility', 'Increased Operational Uptime', 'Higher Staff Morale & Retention'],
+                datasets: [{
+                    label: 'Benefits',
+                    data: [40, 25, 25, 10],
+                    backgroundColor: ['#0a9396', '#94d2bd', '#ee9b00', '#ca6702'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                     legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
